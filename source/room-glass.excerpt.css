@@ -1,0 +1,151 @@
+/* Original project source excerpts at 1f54c48. Copy the demo for standalone CSS. */
+
+/* css/variables.css 531-537 */
+.ur-room {
+      /* 第二页压在封面/照片上的那层极淡暗膜：纸色字才立得住，又不把画糊掉（作者卡片同数：10% 黑）。
+         奶白一叠色就显脏，也就不像玻璃了 */
+      --color-ur-glass-scrim: rgba(14, 12, 26, 0.10);
+      /* 引擎没挂上时的细线兜底（Firefox / Safari） */
+      --color-ur-glass-rim: rgba(255, 255, 255, 0.50);
+      /* 玻璃板上行与行之间那道分隔线 */
+      --color-ur-glass-line: rgba(255, 255, 255, 0.14);
+}
+
+/* css/user-room.css 1237-1251 */
+.ur-room {
+    --ur-font-ui: system-ui, Arial, sans-serif;
+    --ur-font-cap: 'Inter', Arial, sans-serif;
+    --ur-page-x: 22px;
+    --ur-content-top: calc(env(safe-area-inset-top, 0px) + 152px);
+    --ur-row-h: 64px;
+    --ur-row-pad: 16px;
+    --ur-sheet-pad-y: 5px;
+    --ur-block-gap: 12px;
+    --ur-line-w: 0.5px;
+    --ur-line-inset: 4px;
+    --ur-cap-size: 0.65rem;
+    --ur-cap-ls: 0.5px;
+    --ur-cap-gap: 3px;
+    --ur-cn-size: 0.78rem;
+    --ur-cn-ls: 0.6px;
+}
+
+/* css/user-room.css 978-1078, layout and material inside the mobile query */
+@media (max-width: 800px) {
+  .ur-rows,
+  .ur-set-body,
+  .ur-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ur-block-gap);
+  }
+
+  /* 玻璃元素的祖先不许再套玻璃：--hyalite 是继承的自定义属性 */
+  .ur-sheet {
+    position: relative;
+    border-radius: 22px;
+    padding: var(--ur-sheet-pad-y) 0;
+    color: #fff;
+    background: var(--color-ur-glass-scrim);
+
+    box-shadow: var(--hyalite-edge, inset 0 0 0 0.5px var(--color-ur-glass-rim)),
+      0 16px 40px rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: var(--hyalite, blur(6px));
+    backdrop-filter: var(--hyalite, blur(6px));
+  }
+
+  .ur-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    height: var(--ur-row-h);
+    padding: 0 var(--ur-row-pad);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .ur-sheet .ur-row {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .ur-sheet .ur-row+.ur-row {
+    position: relative;
+  }
+
+  .ur-sheet .ur-row+.ur-row::before,
+  .ur-set-rows>*+*::before,
+  .ur-panel-body::before,
+  .ur-panel-body>*+*::before,
+  .ur-srv-line+.ur-srv-line::before {
+    content: '';
+    position: absolute;
+    left: var(--ur-line-inset);
+    right: var(--ur-line-inset);
+    top: 0;
+    height: var(--ur-line-w);
+    background: var(--color-ur-glass-line);
+    pointer-events: none;
+  }
+
+  .ur-row-txt {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ur-row-en,
+  .ur-row-cn {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ur-row-en {
+    font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: var(--ur-cap-size);
+    font-weight: 500;
+    letter-spacing: var(--ur-cap-ls);
+    opacity: 0.65;
+  }
+
+  .ur-row-cn {
+    margin-top: var(--ur-cap-gap);
+    font-size: var(--ur-cn-size);
+    letter-spacing: var(--ur-cn-ls);
+  }
+
+  .ur-row-cn b,
+  .ur-set-hd-cn b {
+    font-weight: 400;
+  }
+
+  .ur-row-go,
+  .ur-panel-line-go {
+    flex: 0 0 auto;
+    font-size: 0.95rem;
+    opacity: 0.4;
+  }
+}
+
+/* css/user-room.css 2523-2534, alternate transparency preference inside the mobile query */
+@media (max-width: 800px) {
+  @media (prefers-reduced-transparency: reduce) {
+    .ur-sheet {
+      background: var(--color-ur-paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .ur-sheet .ur-row+.ur-row::before {
+      background: var(--color-ur-paper-2);
+    }
+  }
+}

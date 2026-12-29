@@ -1,0 +1,294 @@
+/* Original project excerpts at 1f54c48. The standalone styling lives in demo/glass.css. */
+
+/* css/variables.css:24 and css/user-room.css:1253-1277 */
+.ur-room {
+      --ease-out-expo: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ur-p-line: 12px;
+    --ur-p-seat: 8px;
+    --ur-p-gap: 10px;
+    --ur-p-bottom: 19px;
+    --ur-bead-size: 12px;
+    --ur-groove-h: 9px;
+    --ur-groove-r: calc(var(--ur-groove-h) / 2);
+    --ur-toggle-w: 32px;
+    --ur-toggle-h: 20px;
+    --ur-bead-bg: rgba(255, 255, 255, 0.78);
+    --ur-bead-shadow:
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.12),
+      0 1px 2px rgba(0, 0, 0, 0.5);
+
+    --ur-groove-bg: rgba(255, 255, 255, 0.16);
+
+    --ur-groove-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.34),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.42);
+    --ur-groove-bg-on: rgba(255, 255, 255, 0.34);
+
+    --ur-groove-lit-shadow:
+      inset 0 1px 1px rgba(0, 0, 0, 0.14),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.4),
+      0 0 10px rgba(255, 255, 255, 0.12);
+}
+
+/* css/rightbar.css:1673-1747, shared slider geometry */
+/* —— 右边栏 · 用户显示设置横杆滑块 —— */
+/* 间距由外层 .setting-row 统一管理，这里不再自带 margin */
+.rs-line-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: var(--pl-cursor-pointer, pointer);
+}
+
+.rs-line-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 2px;
+}
+
+.rs-line-slider-name {
+  font-size: 0.65rem;
+  font-weight: 350;
+  letter-spacing: 1.2px;
+  color: var(--color-rs-toggle-name);
+}
+
+.rs-line-slider-value {
+  font-size: 0.68rem;
+  font-weight: 350;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  color: var(--color-rs-slider-value);
+  letter-spacing: 0.5px;
+}
+
+.rs-line-slider-track {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  margin: 0 2px;
+}
+
+.rs-line-slider-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+  background: linear-gradient(to right, transparent 0%, var(--color-rs-slider-track) 10%, var(--color-rs-slider-track) 90%, transparent 100%);
+  border-radius: 0.5px;
+}
+
+.rs-line-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+  background: var(--color-rs-slider-fill);
+  border-radius: 0.5px;
+  pointer-events: none;
+  transition: width 0.05s linear;
+}
+
+.rs-line-slider-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5px;
+  height: 16px;
+  background: var(--color-rs-slider-handle);
+  box-shadow: 0 1px 2px var(--color-rs-toggle-shadow), 0 2px 4px var(--color-rs-toggle-shadow);
+  border-radius: 1.25px;
+  pointer-events: none;
+  transition: left 0.05s linear;
+}
+
+/* css/user-room.css:1094-1096, 1127-1172, 1178-1191, and 1280-1395, mobile room overrides */
+@media (max-width: 800px) {
+  .ur-set .ur-set-rows>.ur-set-sec {
+    padding: 0 var(--ur-row-pad);
+  }
+
+  .ur-set .ur-set-sec>.ur-set-hd,
+  .ur-set .ur-set-sec>.setting-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--ur-row-h);
+    padding: 0;
+  }
+
+  .ur-set .ur-set-sec>.ur-set-line {
+    min-height: var(--ur-row-h);
+    padding: 0;
+  }
+
+  .ur-set .ur-set-sec.is-params {
+
+    padding-bottom: var(--ur-p-bottom);
+  }
+
+  .ur-set .ur-set-sec.is-params>.setting-row {
+    position: relative;
+    min-height: 0;
+
+    padding: 0 0 calc(var(--ur-p-gap) - var(--ur-p-seat));
+  }
+
+  .ur-set .ur-set-sec.is-params>:is(.ur-set-hd, .ur-set-line)+.setting-row::before,
+  .ur-set .ur-keys-field::before,
+  .ur-detail .mcp-auth-bearer > .ur-keys-field::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--ur-line-inset) - var(--ur-row-pad));
+    right: calc(var(--ur-line-inset) - var(--ur-row-pad));
+    top: 0;
+    height: var(--ur-line-w);
+    background: var(--color-ur-glass-line);
+    pointer-events: none;
+  }
+
+  .ur-set .ur-set-sec.is-params>:is(.ur-set-hd, .ur-set-line)+.setting-row {
+    padding-top: var(--ur-p-line);
+  }
+
+  .ur-set .ur-set-sec.is-params>.setting-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .ur-set-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+  }
+
+  .ur-set .rs-line-slider-wrap {
+    flex: 1;
+    min-width: 0;
+    gap: 0;
+  }
+
+  .ur-set .rs-line-slider-header {
+    gap: 8px;
+  }
+
+  .ur-set .rs-line-slider-name {
+    font-family: var(--ur-font-cap);
+    font-size: 0.56rem;
+    color: var(--set-ink-2);
+  }
+
+  .ur-set .rs-line-slider-value {
+    font-family: var(--ur-font-cap);
+    font-size: 0.56rem;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* --rs-handle-inset 必须是裸像素：sidebar.js 每次 getComputedStyle + parseFloat 读它 */
+  .ur-set .rs-line-slider-track {
+    height: calc(var(--ur-p-seat) * 2 + var(--ur-groove-h));
+
+    --rs-handle-inset: 6px;
+  }
+
+  .ur-set .rs-line-slider-track::before,
+  .ur-toggle::before {
+    height: var(--ur-groove-h);
+    border-radius: var(--ur-groove-r);
+    background: var(--ur-groove-bg);
+    box-shadow: var(--ur-groove-shadow);
+  }
+
+  .ur-set .rs-line-slider-fill {
+    height: var(--ur-groove-h);
+    border-radius: var(--ur-groove-r);
+    background: var(--ur-groove-bg-on);
+    box-shadow: var(--ur-groove-lit-shadow);
+    transition: none;
+  }
+
+  .ur-set .rs-line-slider-handle,
+  .ur-set .rs-line-slider-wrap:hover .rs-line-slider-handle,
+  .ur-set .rs-line-slider-wrap:active .rs-line-slider-handle,
+  .ur-toggle::after {
+    width: var(--ur-bead-size);
+    height: var(--ur-bead-size);
+    border-radius: 50%;
+    background: var(--ur-bead-bg);
+    box-shadow: var(--ur-bead-shadow);
+  }
+
+  .ur-set .rs-line-slider-handle,
+  .ur-set .rs-line-slider-wrap:hover .rs-line-slider-handle,
+  .ur-set .rs-line-slider-wrap:active .rs-line-slider-handle {
+    pointer-events: auto;
+    touch-action: pan-y;
+    transition: transform 0.14s var(--ease-out-expo), background 0.14s var(--ease-out-expo);
+  }
+
+  .ur-set .rs-line-slider-handle::before {
+    content: '';
+    position: absolute;
+    inset: -12px -10px;
+    border-radius: 50%;
+  }
+
+  .ur-set .rs-line-slider-wrap[data-dragging] .rs-line-slider-handle {
+    transform: translate(-50%, -50%) scale(1.2);
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .ur-set .rs-line-slider-handle::after {
+    content: none;
+  }
+
+  .ur-toggle {
+    flex: 0 0 auto;
+    position: relative;
+    width: var(--ur-toggle-w);
+    height: var(--ur-toggle-h);
+  }
+
+  .ur-toggle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc((var(--ur-toggle-h) - var(--ur-groove-h)) / 2);
+    transition: background 0.24s var(--ease-out-expo), box-shadow 0.24s var(--ease-out-expo);
+  }
+
+  .ur-toggle[data-on='1']::before {
+    background: var(--ur-groove-bg-on);
+    box-shadow: var(--ur-groove-lit-shadow);
+  }
+
+  .ur-toggle::after {
+    content: '';
+    position: absolute;
+    top: calc((var(--ur-toggle-h) - var(--ur-bead-size)) / 2);
+    left: 0;
+    transition: transform 0.26s var(--ease-out-expo);
+  }
+
+  .ur-toggle[data-on='1']::after {
+    transform: translateX(calc(var(--ur-toggle-w) - var(--ur-bead-size)));
+  }
+
+  .ur-toggle:active::after {
+    transform: scale(0.94);
+  }
+
+  .ur-toggle[data-on='1']:active::after {
+    transform: translateX(calc(var(--ur-toggle-w) - var(--ur-bead-size))) scale(0.94);
+  }
+}

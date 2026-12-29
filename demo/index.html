@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>液态玻璃房间</title>
+  <link rel="stylesheet" href="glass.css">
+  <script defer src="../vendor/hyalite.js"></script>
+  <script defer src="../source/room-controls.excerpt.js"></script>
+  <script defer src="glass.js"></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <main class="lesson">
+    <header class="intro">
+      <h1>液态玻璃房间</h1>
+      <p>拖动玻璃，看斜线怎样在板边弯过去。触屏从左右拖起，聚焦样例也可用方向键移动。</p>
+      <div class="controls">
+        <button type="button" id="reset-samples">复位样例</button>
+      </div>
+      <p id="material-status" class="status" role="status"></p>
+    </header>
+
+    <section class="study" aria-labelledby="panels-title">
+      <h2 id="panels-title">多行共用一块玻璃</h2>
+      <div class="sheets">
+        <section class="sheet" data-glass="sheet" data-draggable-sample tabindex="0" aria-label="普通玻璃板">
+          <button class="row switch-row" id="refraction" type="button" role="switch" aria-checked="true" aria-labelledby="refraction-label">
+            <span class="row-copy">
+              <small lang="en">Wallpaper &amp; Glass · Liquid</small>
+              <span class="row-title"><b id="refraction-label">玻璃材质</b><span class="row-note" id="refraction-mode">液态</span></span>
+            </span>
+            <span class="room-toggle" aria-hidden="true"></span>
+          </button>
+          <button class="row switch-row" id="wallpaper-dim" type="button" role="switch" aria-checked="false">
+            <span class="row-copy">
+              <small lang="en">Wallpaper &amp; Glass · Atmosphere</small>
+              <span class="row-title"><b>墙纸</b><span class="row-note">压暗窗景</span></span>
+            </span>
+            <span class="room-toggle" aria-hidden="true"></span>
+          </button>
+          <section class="slider-group" aria-labelledby="glass-adjustment">
+            <div class="row">
+              <span class="row-copy">
+                <small lang="en">Wallpaper &amp; Glass · Whisper</small>
+                <span class="row-title"><b id="glass-adjustment">此端</b><span class="row-note">吹到他身边的雾。</span></span>
+              </span>
+            </div>
+            <div class="slider-stack">
+              <div class="slider-row" id="face-slider" data-min="0" data-max="35" data-format="percent" data-step="1">
+                <div class="slider-caption">
+                  <span lang="en">Opacity</span><span class="slider-value" id="face-value" aria-hidden="true">10%</span>
+                </div>
+                <div class="rs-line-slider-track">
+                  <div class="rs-line-slider-fill" aria-hidden="true"></div>
+                  <span class="rs-line-slider-handle" role="slider" tabindex="0" aria-label="面板染色"
+                        aria-valuemin="0" aria-valuemax="35" aria-valuenow="10" aria-valuetext="10%"></span>
+                </div>
+              </div>
+              <div class="slider-row" id="frost-slider" data-min="0" data-max="24" data-format="px" data-step="1">
+                <div class="slider-caption">
+                  <span lang="en">Frosted</span><span class="slider-value" id="frost-value" aria-hidden="true">6px</span>
+                </div>
+                <div class="rs-line-slider-track">
+                  <div class="rs-line-slider-fill" aria-hidden="true"></div>
+                  <span class="rs-line-slider-handle" role="slider" tabindex="0" aria-label="磨砂度"
+                        aria-valuemin="0" aria-valuemax="24" aria-valuenow="6" aria-valuetext="6 像素"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section class="sheet" data-glass="sheet-tall" data-draggable-sample tabindex="0" aria-label="倒角较宽的玻璃板">
+          <div class="row"><span class="row-copy">
+            <small lang="en">Sound · Rain</small>
+            <span class="row-title"><b>声音</b><span class="row-note">窗外有雨</span></span>
+          </span></div>
+          <div class="row"><span class="row-copy">
+            <small lang="en">Reading · Spacing</small>
+            <span class="row-title"><b>阅读</b><span class="row-note">字间留白</span></span>
+          </span></div>
+          <div class="row"><span class="row-copy">
+            <small lang="en">Window · Afterglow</small>
+            <span class="row-title"><b>窗边</b><span class="row-note">一点微光</span></span>
+          </span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="study" aria-labelledby="chat-title">
+      <h2 id="chat-title">聊天用微磨砂和双边高光</h2>
+      <ol class="chat">
+        <li class="bubble" data-draggable-sample tabindex="0">今晚的雨很轻。窗框沾了水，能看见一点点蓝。</li>
+        <li class="bubble" data-draggable-sample tabindex="0">看见了。左上的光更近，右下也有很细的一道。</li>
+        <li class="bubble" data-draggable-sample tabindex="0">这里可以放几十条消息。先把一整段读完，再看玻璃边上的光会不会抢视线。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
